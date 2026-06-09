@@ -1,0 +1,67 @@
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;34mStep 0: Checking environment[0m
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;32m✓ Python 3 found[0m
+[0;32m✓ Python version: 3.13.5[0m
+[0;32m✓ .env file found[0m
+
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;34mStep 1: Checking Python syntax[0m
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;32m✓ All Python files have valid syntax[0m
+
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;34mStep 2: Creating artifacts directory[0m
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;32m✓ Artifacts directory ready[0m
+
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;34mStep 3: Running single question tests[0m
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+
+[1;33mTest Q01: Policy question[0m
+Question: Chính sách hoàn trả hàng ra sao?
+
+[1;33mTest Q02: Data question (order lookup)[0m
+Question: Đơn hàng 1971 bao giờ được giao?
+
+Answer: Đơn hàng 1971 hiện đang ở trạng thái "đang vận chuyển" (in_transit) và **chưa được giao**. Thời gian giao dự kiến là **ngày 09/06/2026**.
+
+Evidence:
+- Policy: Không áp dụng chính sách cụ thể cho truy vấn này.
+- Order data: 
+  - Mã đơn hàng: 1971
+  - Trạng thái: in_transit (đang vận chuyển)
+  - Thời gian giao dự kiến: 2026-06-09
+  - Thời gian giao thực tế: null (chưa giao)
+  - Đơn vị vận chuyển: SPX Express
+  - Mã theo dõi: VN1971888123
+  - Vị trí hiện tại: Destination Delivery Station
+  - Ghi chú mới nhất: "Đơn hàng đang trên đường giao, dự kiến giao trong ngày 2026-06-09."
+
+✓ Trace saved to src/artifacts/traces/q02_data.json
+[0;32m✓ Q02 trace saved[0m
+
+[1;33mTest Q03: Mixed question (policy + data)[0m
+Question: Đơn hàng 1971 có được hoàn trả không?
+
+[1;33mTest Q04: Clarification needed[0m
+Question: Voucher của tôi còn dùng được không?
+
+[1;33mTest Q05: Not found[0m
+Question: Kiểm tra đơn hàng 9999 giúp tôi
+
+Status: not_found
+Message: Xin lỗi, tôi không tìm thấy đơn hàng số 9999 trong hệ thống. Mã đơn hàng này không tồn tại trong cơ sở dữ liệu của chúng tôi. Vui lòng kiểm tra lại mã đơn hàng hoặc cung cấp thông tin chính xác hơn để tôi có thể hỗ trợ bạn tốt hơn.
+
+✓ Trace saved to src/artifacts/traces/q05_not_found.json
+[0;32m✓ Q05 trace saved[0m
+
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[0;34mStep 4: Running batch test (22 test cases)[0m
+[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+
+/home/chirikatori/Workspace/Day09-MultiAgent-Architecture/.venv/lib/python3.13/site-packages/langchain_nvidia_ai_endpoints/_common.py:250: UserWarning: Found nvidia/nemotron-3-ultra-550b-a55b in available_models, but type is unknown and inference may fail.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2404.25it/s]
